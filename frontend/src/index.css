@@ -1,0 +1,424 @@
+/* ================================
+   GLOBAL RESET
+================================ */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+
+  background: #f7f7f7;
+  color: #222;
+
+  line-height: 1.5;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ================================
+   APP CONTAINER
+================================ */
+
+#root {
+  min-height: 100vh;
+}
+
+/* ================================
+   COMMON CONTAINER
+================================ */
+
+.page-container {
+  width: min(1200px, 92%);
+  margin: 0 auto;
+}
+
+/* ================================
+   BUTTONS
+================================ */
+
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-weight: 600;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: #ff385c;
+  color: white;
+}
+
+.btn-primary:hover {
+  box-shadow:
+    0 6px 18px rgba(255, 56, 92, 0.25);
+}
+
+.btn-secondary {
+  background: white;
+  color: #222;
+  border: 1px solid #ddd;
+}
+
+.btn-secondary:hover {
+  background: #f7f7f7;
+}
+
+/* ================================
+   INPUTS
+================================ */
+
+input,
+textarea,
+select {
+  width: 100%;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: white;
+  color: #222;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #222;
+  box-shadow:
+    0 0 0 3px rgba(34, 34, 34, 0.08);
+}
+
+/* ================================
+   CARDS
+================================ */
+
+.card {
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 16px;
+  box-shadow:
+    0 4px 18px rgba(0, 0, 0, 0.05);
+}
+
+/* ================================
+   PAGE TITLES
+================================ */
+
+.page-title {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.page-subtitle {
+  color: #717171;
+  margin-top: 6px;
+}
+
+/* ================================
+   LOADING
+================================ */
+
+.loading-container {
+  min-height: 50vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #717171;
+}
+
+/* ================================
+   EMPTY STATES
+================================ */
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #717171;
+}
+
+.empty-state h2 {
+  color: #222;
+  margin-bottom: 8px;
+}
+
+/* ================================
+   ERROR
+================================ */
+
+.error-message {
+  background: #fff0f2;
+  color: #c41e3a;
+  border: 1px solid #ffd1d8;
+  padding: 12px 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+/* ================================
+   SUCCESS
+================================ */
+
+.success-message {
+  background: #effaf3;
+  color: #18794e;
+  border: 1px solid #c8efd8;
+  padding: 12px 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 768px) {
+  .page-title {
+    font-size: 26px;
+  }
+
+  .page-container {
+    width: 94%;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-title {
+    font-size: 23px;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
+/* ================================
+   LISTING GRID
+================================ */
+
+.listings-page {
+  padding: 40px 0 70px;
+}
+
+.listings-header {
+  margin-bottom: 30px;
+}
+
+.listings-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 24px;
+}
+
+.property-card {
+  background: white;
+
+  border-radius: 16px;
+  overflow: hidden;
+
+  border: 1px solid #eee;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  cursor: pointer;
+}
+
+.property-card:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.property-card-image {
+  width: 100%;
+  height: 230px;
+
+  object-fit: cover;
+}
+
+.property-card-content {
+  padding: 15px;
+}
+
+.property-card-title {
+  font-size: 16px;
+  font-weight: 650;
+
+  margin-bottom: 5px;
+}
+
+.property-card-location {
+  color: #717171;
+  font-size: 14px;
+
+  margin-bottom: 10px;
+}
+
+.property-card-price {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.property-card-price span {
+  font-weight: 400;
+  color: #555;
+}
+
+@media (max-width: 1100px) {
+  .listings-grid {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .listings-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .listings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .property-card-image {
+    height: 250px;
+  }
+}
+
+/* ================================
+   FORMS
+================================ */
+
+.form-page {
+  min-height: 80vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 40px 20px;
+}
+
+.form-card {
+  width: 100%;
+  max-width: 520px;
+
+  background: white;
+
+  padding: 35px;
+
+  border-radius: 18px;
+
+  border: 1px solid #eee;
+
+  box-shadow:
+    0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+.form-card h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.form-card > p {
+  color: #717171;
+  margin-bottom: 25px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+
+  margin-bottom: 7px;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-submit {
+  width: 100%;
+
+  margin-top: 8px;
+
+  background: #ff385c;
+  color: white;
+
+  border: none;
+
+  padding: 13px;
+
+  border-radius: 10px;
+
+  font-weight: 600;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.form-submit:hover {
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 6px 18px rgba(255, 56, 92, 0.25);
+}
